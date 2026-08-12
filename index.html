@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Something happened!</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Public+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Public Sans', sans-serif; background: #F5F0E8; color: #2C1A0E; line-height: 1.7; }
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(107,91,138,0.04) 28px, rgba(107,91,138,0.04) 29px),
+    repeating-linear-gradient(90deg, transparent, transparent 28px, rgba(107,91,138,0.03) 28px, rgba(107,91,138,0.03) 29px);
+}
+
+/* ── HERO — CRIME SCENE / NEWSPAPER STYLE ── */
+.hero {
+  background: #2C1A0E;
+  padding: 0; position: relative; overflow: hidden;
+  min-height: 360px; display: flex; align-items: stretch;
+}
+.hero-tape {
+  position: absolute; top: 38px; left: -20px; right: -20px;
+  height: 42px; background: #D4883A;
+  transform: rotate(-1.5deg); z-index: 1;
+  display: flex; align-items: center; padding: 0 2rem;
+  overflow: hidden;
+}
+.tape-text {
+  font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700;
+  color: #2C1A0E; letter-spacing: 0.18em; white-space: nowrap;
+  animation: scroll-tape 18s linear infinite;
+}
+@keyframes scroll-tape { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+.hero-body { display: flex; width: 100%; z-index: 2; padding-top: 16px; }
+.hero-left { flex: 1.3; padding: 5rem 2.5rem 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+.hero-right {
+  flex: 0.7; background: #6B5B8A;
+  clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+  padding: 2rem 2rem 2rem 3.5rem;
+  display: flex; flex-direction: column; justify-content: center; gap: 16px;
+}
+.hero-eyebrow { font-family: 'Space Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.45); letter-spacing: 0.18em; margin-bottom: 10px; }
+.hero-title { font-family: 'Caveat', cursive; font-size: clamp(2.4rem,5.5vw,3.8rem); color: #fff; line-height: 1.05; margin-bottom: 10px; }
+.hero-title span { color: #D4883A; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.65; max-width: 360px; }
+.hero-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.chip { padding: 5px 14px; border-radius: 100px; font-size: 11px; font-weight: 700; font-family: 'Space Mono', monospace; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.75); }
+.chip.purple { border-color: #C8B8D8; color: #C8B8D8; background: rgba(107,91,138,0.2); }
+.chip.amber { border-color: #D4883A; color: #D4883A; background: rgba(212,136,58,0.15); }
+.hero-badge {
+  background: #D4883A; border-radius: 10px; padding: 14px 18px;
+  font-family: 'Caveat', cursive; font-size: 1.5rem; color: #fff; text-align: center;
+}
+.hero-badge-sub { font-family: 'Space Mono', monospace; font-size: 9px; color: rgba(255,255,255,0.6); margin-top: 4px; letter-spacing: 0.12em; text-align: center; }
+.tense-pills { display: flex; flex-direction: column; gap: 8px; }
+.tense-pill { background: rgba(255,255,255,0.08); border-radius: 8px; padding: 8px 14px; font-size: 12px; color: rgba(255,255,255,0.8); font-family: 'Space Mono', monospace; }
+.tense-pill strong { color: #D4883A; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(245,240,232,0.97); backdrop-filter: blur(10px);
+  border-bottom: 2px solid #D0C4B8; display: flex; overflow-x: auto; padding: 0 1.5rem;
+}
+.nb { padding: 13px 15px; font-size: 12px; font-weight: 700; color: #8A7060; background: none; border: none; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; transition: all 0.15s; font-family: 'Public Sans', sans-serif; }
+.nb:hover { color: #6B5B8A; }
+.nb.active { color: #6B5B8A; border-bottom-color: #6B5B8A; }
+
+/* ── LAYOUT ── */
+.page { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+.sec { display: none; }
+.sec.active { display: block; }
+.sec-tag { display: inline-flex; align-items: center; gap: 8px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.15em; color: #8A7060; margin-bottom: 8px; }
+.sec-tag::before { content: ''; width: 24px; height: 1.5px; background: #6B5B8A; }
+.sec-title { font-family: 'Caveat', cursive; font-size: 2rem; color: #2C1A0E; margin-bottom: 6px; line-height: 1.15; }
+.sec-lead { font-size: 14px; color: #8A7060; margin-bottom: 1.75rem; max-width: 580px; }
+
+/* ── CARDS ── */
+.card { background: #FDFAF6; border: 1px solid #E2D5C8; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+.card-label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: #8A7060; margin-bottom: 10px; text-transform: uppercase; }
+
+/* ── GRAMMAR ── */
+.rule { border-left: 3px solid #6B5B8A; background: #F0EBF7; border-radius: 0 10px 10px 0; padding: 1rem 1.25rem; margin: 1rem 0; }
+.rule h4 { font-family: 'Caveat', cursive; font-size: 1.1rem; color: #6B5B8A; margin-bottom: 6px; }
+.rule p, .rule li { font-size: 14px; color: #4A3728; line-height: 1.8; }
+.rule ul { padding-left: 1.1rem; }
+.rule-amber { border-left-color: #D4883A; background: #FDF3E7; }
+.rule-amber h4 { color: #A06020; }
+
+.gtable { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0; }
+.gtable th { background: #6B5B8A; color: #fff; padding: 8px 12px; text-align: left; font-size: 11px; font-family: 'Space Mono', monospace; letter-spacing: 0.08em; }
+.gtable td { padding: 8px 12px; border-bottom: 1px solid #E2D5C8; color: #4A3728; }
+.gtable tr:hover td { background: #F0EBF7; }
+.gtable .v { color: #6B5B8A; font-weight: 700; font-family: 'Space Mono', monospace; }
+.gtable .v2 { color: #C4622A; font-weight: 700; font-family: 'Space Mono', monospace; }
+
+.eg { background: #fff; border: 1px solid #E2D5C8; border-radius: 8px; padding: 10px 14px; margin: 6px 0; font-size: 14px; }
+.eg .w { color: #B84040; text-decoration: line-through; }
+.eg .r { color: #4A7A62; font-weight: 700; }
+
+/* STORY HIGHLIGHT */
+.hl-ps { background: #D8D0E8; border-radius: 4px; padding: 1px 5px; color: #6B5B8A; font-weight: 700; }
+.hl-pc { background: #F5E4CC; border-radius: 4px; padding: 1px 5px; color: #A06020; font-weight: 700; }
+.hl-tm { background: #D0DCEC; border-radius: 4px; padding: 1px 5px; color: #3D5A80; font-weight: 700; }
+
+/* ── TIMELINE ── */
+.timeline { display: flex; flex-direction: column; gap: 0; }
+.tl-item { display: flex; gap: 16px; }
+.tl-left { display: flex; flex-direction: column; align-items: center; min-width: 32px; }
+.tl-dot { width: 14px; height: 14px; border-radius: 50%; background: #6B5B8A; border: 2px solid #fff; box-shadow: 0 0 0 2px #6B5B8A; flex-shrink: 0; margin-top: 4px; }
+.tl-dot.amber { background: #D4883A; box-shadow: 0 0 0 2px #D4883A; }
+.tl-line { width: 2px; flex: 1; background: #E2D5C8; margin: 4px 0; }
+.tl-right { padding-bottom: 20px; flex: 1; }
+.tl-label { font-family: 'Space Mono', monospace; font-size: 10px; color: #8A7060; letter-spacing: 0.1em; margin-bottom: 3px; }
+.tl-text { font-size: 14px; color: #4A3728; line-height: 1.65; }
+
+/* ── IRREGULAR VERBS ── */
+.irr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: 8px; }
+.irr-card { background: #fff; border: 1.5px solid #E2D5C8; border-radius: 8px; padding: 10px 12px; cursor: pointer; transition: all 0.2s; }
+.irr-card:hover { border-color: #6B5B8A; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(107,91,138,0.12); }
+.irr-card.flipped { background: #6B5B8A; border-color: #5A4A78; }
+.irr-base { font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; color: #2C1A0E; }
+.irr-back { display: none; }
+.irr-card.flipped .irr-base { display: none; }
+.irr-card.flipped .irr-back { display: block; }
+.irr-past { font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; color: #fff; }
+.irr-pt { font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 3px; }
+
+/* ── STORY ── */
+.story-panel { background: #FDFAF6; border: 1.5px solid #E2D5C8; border-radius: 12px; overflow: hidden; margin-bottom: 1.25rem; }
+.story-header { background: #6B5B8A; padding: 12px 18px; display: flex; align-items: center; gap: 12px; }
+.story-icon { font-size: 22px; }
+.story-title-text { font-family: 'Caveat', cursive; font-size: 1.1rem; color: #fff; }
+.story-body { padding: 1.25rem 1.5rem; }
+.story-text { font-size: 14px; color: #4A3728; line-height: 2.2; }
+
+/* ── CHUNKS ── */
+.chunk-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #E2D5C8; }
+.chunk-row:last-child { border-bottom: none; }
+.chunk-en { font-size: 14px; font-weight: 700; color: #2C1A0E; flex: 1; }
+.chunk-pt { font-size: 13px; color: #8A7060; }
+.chunk-badge { padding: 3px 10px; border-radius: 100px; font-size: 10px; font-weight: 700; font-family: 'Space Mono', monospace; flex-shrink: 0; }
+.cb-open { background: #F0EBF7; color: #6B5B8A; }
+.cb-react { background: #EBF2EE; color: #4A7A62; }
+.cb-fill { background: #E8EEF5; color: #3D5A80; }
+.cb-amber { background: #FDF3E7; color: #A06020; }
+
+/* ── MC / EXERCISES ── */
+.mc-block { margin-bottom: 1.5rem; }
+.mc-q { font-size: 14px; font-weight: 600; color: #2C1A0E; margin-bottom: 10px; line-height: 1.5; }
+.q-num { display: inline-block; background: #6B5B8A; color: #fff; border-radius: 6px; padding: 2px 9px; font-size: 11px; font-weight: 800; margin-right: 6px; font-family: 'Space Mono', monospace; }
+.opts { display: flex; flex-direction: column; gap: 7px; }
+.opt { padding: 10px 14px; border: 1.5px solid #E2D5C8; border-radius: 9px; font-size: 14px; cursor: pointer; background: #fff; text-align: left; font-family: 'Public Sans', sans-serif; transition: all 0.15s; color: #4A3728; }
+.opt:hover:not(:disabled) { border-color: #6B5B8A; background: #F0EBF7; }
+.opt.correct { background: #EBF2EE; border-color: #4A7A62; color: #2D4A35; font-weight: 600; }
+.opt.wrong { background: #FDEDEC; border-color: #B84040; color: #7A1A1A; }
+.mc-fb { margin-top: 6px; font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 8px; display: none; }
+.mc-fb.show { display: block; }
+.mc-fb.ok { background: #EBF2EE; color: #2D4A35; }
+.mc-fb.no { background: #FDEDEC; color: #7A1A1A; }
+.score-pill { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #E2D5C8; border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 700; color: #4A3728; margin-bottom: 1.5rem; }
+.score-n { font-size: 20px; font-weight: 900; color: #6B5B8A; font-family: 'Space Mono', monospace; }
+
+/* ── FILL ── */
+.fill-sentence { font-size: 15px; line-height: 2.8; margin-bottom: 8px; }
+.fi { border: none; border-bottom: 2px solid #6B5B8A; outline: none; font-size: 14px; font-weight: 700; color: #6B5B8A; padding: 2px 6px; min-width: 100px; background: #F0EBF7; border-radius: 4px 4px 0 0; font-family: 'Public Sans', sans-serif; }
+.fi.ok { background: #EBF2EE; border-color: #4A7A62; color: #2D4A35; }
+.fi.no { background: #FDEDEC; border-color: #B84040; color: #7A1A1A; }
+
+/* ── WORD ORDER ── */
+.wo-block { margin-bottom: 1.75rem; }
+.tiles { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.tile { padding: 7px 14px; background: #F0EBF7; border: 1.5px solid #C8B8D8; border-radius: 100px; font-size: 13px; font-weight: 700; color: #6B5B8A; cursor: pointer; transition: all 0.15s; user-select: none; font-family: 'Space Mono', monospace; }
+.tile:hover { background: #6B5B8A; color: #fff; }
+.tile.used { opacity: 0.3; pointer-events: none; }
+.answer-zone { min-height: 48px; border: 2px dashed #D0C4B8; border-radius: 10px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #F5F0E8; }
+.placed { padding: 7px 14px; background: #6B5B8A; color: #fff; border-radius: 100px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Space Mono', monospace; transition: all 0.15s; }
+.placed:hover { background: #D4883A; }
+.wo-fb { font-size: 13px; margin-top: 8px; padding: 8px 12px; border-radius: 8px; display: none; font-weight: 600; }
+.wo-fb.show { display: block; }
+.wo-fb.ok { background: #EBF2EE; color: #2D4A35; }
+.wo-fb.no { background: #FDEDEC; color: #7A1A1A; }
+
+/* ── REAL TALK ── */
+.rt-box { background: #2C1A0E; border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1rem; }
+.rt-label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.15em; color: #D4883A; margin-bottom: 10px; }
+.rt-q { font-family: 'Caveat', cursive; font-size: 1.4rem; color: #fff; margin-bottom: 12px; line-height: 1.3; }
+.rt-model { background: rgba(255,255,255,0.06); border-left: 3px solid #D4883A; border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 14px; color: rgba(255,255,255,0.82); line-height: 1.7; margin-bottom: 12px; }
+.rt-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.rt-chip { padding: 5px 13px; border-radius: 100px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.65); }
+
+/* ── ROLE PLAY ── */
+.rp-card { background: #FDFAF6; border: 1.5px solid #E2D5C8; border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
+.rp-header { padding: 12px 18px; display: flex; align-items: center; gap: 12px; }
+.rp-title { font-family: 'Caveat', cursive; font-size: 1.1rem; color: #fff; }
+.rp-level { font-size: 11px; color: rgba(255,255,255,0.55); font-family: 'Space Mono', monospace; margin-top: 2px; }
+.rp-body { padding: 14px 18px; }
+.rp-cols { display: flex; gap: 14px; flex-wrap: wrap; }
+.rp-col { flex: 1; min-width: 200px; }
+.rp-col-label { font-family: 'Space Mono', monospace; font-size: 10px; color: #8A7060; margin-bottom: 6px; }
+.rp-col p { font-size: 13px; color: #4A3728; line-height: 1.7; }
+.rp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tag-purple { background: #F0EBF7; color: #6B5B8A; padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 700; }
+.tag-amber { background: #FDF3E7; color: #A06020; padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 700; }
+.tag-blue { background: #E8EEF5; color: #3D5A80; padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 700; }
+
+/* ── MUSIC ── */
+.music-card { background: #2C1A0E; border-radius: 12px; overflow: hidden; display: flex; margin-bottom: 1rem; }
+.music-art { background: #6B5B8A; width: 100px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+.music-info { padding: 14px 18px; flex: 1; }
+.music-song { font-family: 'Caveat', cursive; font-size: 1.3rem; color: #fff; margin-bottom: 2px; }
+.music-artist { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+.music-link { display: inline-flex; align-items: center; gap: 6px; background: #6B5B8A; color: #fff; text-decoration: none; padding: 7px 16px; border-radius: 100px; font-size: 12px; font-weight: 700; transition: all 0.15s; }
+.music-link:hover { background: #5A4A78; }
+
+/* ── BUTTONS ── */
+.btn { padding: 9px 22px; border-radius: 100px; font-size: 13px; font-weight: 700; cursor: pointer; border: none; transition: all 0.18s; font-family: 'Public Sans', sans-serif; }
+.btn-purple { background: #6B5B8A; color: #fff; }
+.btn-purple:hover { background: #5A4A78; transform: translateY(-1px); }
+.btn-ghost { background: transparent; border: 1.5px solid #E2D5C8; color: #8A7060; }
+.btn-ghost:hover { border-color: #6B5B8A; color: #6B5B8A; }
+
+.divider { height: 1px; background: #E2D5C8; margin: 1.75rem 0; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media(max-width:540px){ .two-col { grid-template-columns: 1fr; } }
+.hint-strip { background: #FDF3E7; border: 1px solid #E8C4A0; border-radius: 8px; padding: 9px 14px; font-size: 13px; color: #4A3728; margin: 10px 0; }
+.hint-strip strong { color: #A06020; }
+
+.tracker-btn { padding: 7px 14px; border-radius: 100px; font-size: 11px; font-weight: 700; border: 1.5px solid #E2D5C8; background: #fff; color: #8A7060; cursor: pointer; transition: all 0.15s; font-family: 'Space Mono', monospace; }
+.tracker-btn.on { background: #6B5B8A; color: #fff; border-color: #6B5B8A; }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-tape">
+    <span class="tape-text">SOMETHING HAPPENED · SOMETHING HAPPENED · SOMETHING HAPPENED · SOMETHING HAPPENED · SOMETHING HAPPENED · SOMETHING HAPPENED · SOMETHING HAPPENED · </span>
+  </div>
+  <div class="hero-body">
+    <div class="hero-left">
+      <div class="hero-eyebrow">A2 · PAST SIMPLE & CONTINUOUS</div>
+      <div class="hero-title">Contando<br>uma história —<br><span>"Something happened!"</span></div>
+      <div class="hero-sub">Hoje você vai contar o que aconteceu — um fim de semana, uma viagem, um dia que deu errado. O passado em inglês, de verdade.</div>
+      <div class="hero-chips">
+        <span class="chip purple">past simple</span>
+        <span class="chip">past continuous</span>
+        <span class="chip">when / while</span>
+        <span class="chip amber">Yesterday · Beatles</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="tense-pills">
+        <div class="tense-pill"><strong>Past Simple</strong> → o que aconteceu</div>
+        <div class="tense-pill"><strong>Past Continuous</strong> → o que estava acontecendo</div>
+        <div class="tense-pill"><strong>when / while</strong> → conectar os dois</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <button class="nb active" onclick="show('warmup',this)">01 · Warm-up</button>
+  <button class="nb" onclick="show('grammar',this)">02 · Grammar</button>
+  <button class="nb" onclick="show('verbs',this)">03 · Verbos</button>
+  <button class="nb" onclick="show('story',this)">04 · Story</button>
+  <button class="nb" onclick="show('chunks',this)">05 · Chunks</button>
+  <button class="nb" onclick="show('slangs',this)">06 · Slangs</button>
+  <button class="nb" onclick="show('exercises',this)">07 · Exercises</button>
+  <button class="nb" onclick="show('booster',this)">08 · Speaking Booster</button>
+  <button class="nb" onclick="show('realtalk',this)">09 · Real Talk</button>
+  <button class="nb" onclick="show('roleplay',this)">10 · Role Play</button>
+  <button class="nb" onclick="show('music',this)">11 · Música</button>
+</nav>
+
+<!-- ═══ 01 · WARM-UP ═══ -->
+<div id="warmup" class="sec active">
+<div class="page">
+  <div class="sec-tag">SECTION 01</div>
+  <div class="sec-title">Warm-up 🔥</div>
+  <p class="sec-lead">Vamos acordar o passado! Responda rápido — sem pensar demais.</p>
+
+  <div class="card">
+    <div class="card-label">Quick fire — answer out loud in English!</div>
+    <ul style="list-style:none;font-size:15px;color:#4A3728;line-height:2.6;">
+      <li>😴 What time did you wake up this morning?</li>
+      <li>🍽️ What did you have for dinner last night?</li>
+      <li>📱 What was the last thing you watched on your phone?</li>
+      <li>🚶 Where did you go last weekend?</li>
+      <li>😮 When was the last time something surprised you?</li>
+    </ul>
+  </div>
+
+  <div class="card" style="background:#F0EBF7;border-color:#C8B8D8;">
+    <div class="card-label">Notice — você já usa o passado sem perceber!</div>
+    <p style="font-size:14px;color:#6B5B8A;line-height:1.75;">
+      <strong>"What did you do?"</strong> → <em>did</em> = sinal de passado.<br>
+      <strong>"I went, I had, I saw"</strong> → verbos irregulares no passado.<br>
+      Hoje vamos entender como juntar tudo isso numa história!
+    </p>
+  </div>
+</div>
+</div>
+
+<!-- ═══ 02 · GRAMMAR ═══ -->
+<div id="grammar" class="sec">
+<div class="page">
+  <div class="sec-tag">SECTION 02</div>
+  <div class="sec-title">Grammar 📐</div>
+  <p class="sec-lead">Duas estruturas que trabalham juntas para contar histórias no passado.</p>
+
+  <div class="rule">
+    <h4>Past Simple — o que aconteceu</h4>
+    <p>Ações completas e terminadas no passado. A espinha dorsal da história.</p>
+    <ul style="margin-top:8px;">
+      <li>Verbos regulares: + <strong>ed</strong> → work → <strong>worked</strong> · visit → <strong>visited</strong></li>
+      <li>Verbos irregulares: formas próprias → go → <strong>went</strong> · see → <strong>saw</strong></li>
+      <li>Igual para todos os sujeitos: I/you/he/she/we/they <strong>went</strong></li>
+    </ul>
+  </div>
+
+  <table class="gtable">
+    <thead><tr><th>Sujeito</th><th>Afirmativo</th><th>Exemplo</th></tr></thead>
+    <tbody>
+      <tr><td>I / You / He / She / We / They</td><td class="v">V2 (past form)</td><td>"I <strong>went</strong> to the cinema last night."</td></tr>
+    </tbody>
+  </table>
+
+  <div class="divider"></div>
+
+  <div class="rule rule-amber">
+    <h4>Past Continuous — o que estava acontecendo</h4>
+    <p>Ação em progresso quando outra aconteceu. Pinta o fundo da história — o contexto.</p>
+    <ul style="margin-top:8px;">
+      <li>Estrutura: <strong>was / were + verb-ing</strong></li>
+      <li>I / he / she / it → <strong>was</strong> · you / we / they → <strong>were</strong></li>
+    </ul>
+  </div>
+
+  <table class="gtable">
+    <thead><tr><th>Sujeito</th><th>Estrutura</th><th>Exemplo</th></tr></thead>
+    <tbody>
+      <tr><td>I / He / She / It</td><td class="v2">was + -ing</td><td>"I <strong>was cooking</strong> when she called."</td></tr>
+      <tr><td>You / We / They</td><td class="v2">were + -ing</td><td>"They <strong>were sleeping</strong> when it happened."</td></tr>
+    </tbody>
+  </table>
+
+  <div class="divider"></div>
+
+  <div class="card" style="background:#F0EBF7;border-color:#C8B8D8;">
+    <div class="card-label">🔗 When & While — conectando os dois tempos</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot amber"></div><div class="tl-line"></div></div>
+        <div class="tl-right">
+          <div class="tl-label">WHEN + PAST SIMPLE</div>
+          <div class="tl-text">"I was walking home <strong>when</strong> I <strong>saw</strong> him." <br><em style="color:#8A7060;font-size:13px;">→ algo em progresso + evento pontual que interrompeu</em></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-right">
+          <div class="tl-label">WHILE + PAST CONTINUOUS</div>
+          <div class="tl-text">"<strong>While</strong> I <strong>was sleeping</strong>, someone knocked on the door." <br><em style="color:#8A7060;font-size:13px;">→ duas ações simultâneas OU fundo + evento</em></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot amber"></div></div>
+        <div class="tl-right">
+          <div class="tl-label">COMMON MISTAKE</div>
+          <div class="eg"><span class="w">When I was walking, I was seeing him.</span><br><span class="r">When I was walking, I saw him. ✓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card-label" style="margin-bottom:8px;">⏱ SEQUENCERS — para contar em ordem</div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;">
+    <div style="background:#F0EBF7;border:1.5px solid #C8B8D8;border-radius:10px;padding:10px 16px;flex:1;min-width:110px;text-align:center;">
+      <div style="font-family:'Space Mono',monospace;font-weight:700;color:#6B5B8A;margin-bottom:2px;">First</div>
+      <div style="font-size:12px;color:#8A7060;">Primeiro</div>
+    </div>
+    <div style="background:#E8EEF5;border:1.5px solid #B8C4D8;border-radius:10px;padding:10px 16px;flex:1;min-width:110px;text-align:center;">
+      <div style="font-family:'Space Mono',monospace;font-weight:700;color:#3D5A80;margin-bottom:2px;">Then</div>
+      <div style="font-size:12px;color:#8A7060;">Depois</div>
+    </div>
+    <div style="background:#FDF3E7;border:1.5px solid #E8C4A0;border-radius:10px;padding:10px 16px;flex:1;min-width:110px;text-align:center;">
+      <div style="font-family:'Space Mono',monospace;font-weight:700;color:#A06020;margin-bottom:2px;">After that</div>
+      <div style="font-size:12px;color:#8A7060;">Depois disso</div>
+    </div>
+    <div style="background:#EBF2EE;border:1.5px solid #B0CDB9;border-radius:10px;padding:10px 16px;flex:1;min-width:110px;text-align:center;">
+      <div style="font-family:'Space Mono',monospace;font-weight:700;color:#4A7A62;margin-bottom:2px;">Suddenly</div>
+      <div style="font-size:12px;color:#8A7060;">De repente</div>
+    </div>
+    <div style="background:#F0EBF7;border:1.5px solid #C8B8D8;border-radius:10px;padding:10px 16px;flex:1;min-width:110px;text-align:center;">
+      <div style="font-family:'Space Mono',monospace;font-weight:700;color:#6B5B8A;margin-bottom:2px;">In the end</div>
+      <div style="font-size:12px;color:#8A7060;">No final</div>
+    </div>
+    <div style="background:#E8EEF5;border:1.5px solid #B8C4D8;border-radius:10px;padding:10px 16px;flex:1;min-width:110px;text-align:center;">
+      <div style="font-family:'Space Mono',monospace;font-weight:700;color:#3D5A80;margin-bottom:2px;">Finally</div>
+      <div style="font-size:12px;color:#8A7060;">Finalmente</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ 03 · VERBOS ═══ -->
+<div id="verbs" class="sec">
+<div class="page">
+  <div class="sec-tag">SECTION 03</div>
+  <div class="sec-title">Verbos irregulares 🃏</div>
+  <p class="sec-lead">Clique no card — adivinhe o passado antes de virar!</p>
+
+  <div class="irr-grid" id="irr-grid"></div>
+
+  <div class="divider"></div>
+
+  <div class="card" style="background:#F0EBF7;border-color:#C8B8D8;">
+    <div class="card-label">Verbos regulares — revisão rápida</div>
+    <table class="gtable">
+      <thead><tr><th>Regra</th><th>Base</th><th>Passado</th></tr></thead>
+      <tbody>
+        <tr><td>Normal → + ed</td><td>work · visit · stay</td><td class="v">worked · visited · stayed</td></tr>
+        <tr><td>Termina em -e → + d</td><td>live · love · arrive</td><td class="v">lived · loved · arrived</td></tr>
+        <tr><td>Consoante + y → ied</td><td>study · try · carry</td><td class="v">studied · tried · carried</td></tr>
+        <tr><td>CVC curta → dobra + ed</td><td>stop · drop · plan</td><td class="v">stopped · dropped · planned</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ═══ 04 · STORY ═══ -->
+<div id="story" class="sec">
+<div class="page">
+  <div class="sec-tag">SECTION 04</div>
+  <div class="sec-title">Read the story 📖</div>
+  <p class="sec-lead">Leia e observe — verbos do Past Simple em <span class="hl-ps">roxo</span>, Past Continuous em <span class="hl-pc">âmbar</span>, time markers em <span class="hl-tm">azul</span>.</p>
+
+  <div class="story-panel">
+    <div class="story-header">
+      <span class="story-icon">😬</span>
+      <div class="story-title-text">The Day Everything Went Wrong</div>
+    </div>
+    <div class="story-body">
+      <p class="story-text">
+        <span class="hl-tm">Last Monday</span>, I <span class="hl-ps">had</span> the worst morning of my life.
+        I <span class="hl-ps">woke up</span> late because my alarm <span class="hl-ps">didn't go off</span>.
+        While I <span class="hl-pc">was getting ready</span>, I <span class="hl-ps">spilled</span> coffee all over my shirt.
+        Then, <span class="hl-tm">when</span> I <span class="hl-ps">ran</span> to catch the bus, it <span class="hl-ps">left</span> right in front of me.
+        I <span class="hl-ps">stood</span> there in the rain, completely soaked.
+        <span class="hl-tm">After that</span>, I <span class="hl-ps">called</span> a taxi — but my phone <span class="hl-ps">died</span>.
+        <span class="hl-ps">Suddenly</span>, a neighbour <span class="hl-ps">saw</span> me and <span class="hl-ps">offered</span> me a lift.
+        <span class="hl-tm">In the end</span>, I <span class="hl-ps">arrived</span> at work only 40 minutes late. Not too bad!
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Comprehension — answer in English</div>
+    <ul style="font-size:14px;color:#4A3728;line-height:2.4;padding-left:1.1rem;">
+      <li>Why did the person wake up late?</li>
+      <li>What happened while they were getting ready?</li>
+      <li>What was happening when they ran to the bus?</li>
+      <li>How did they finally get to work?</li>
+      <li>How do you think they felt at the end?</li>
+    </ul>
+  </div>
+
+  <div class="card" style="background:#F0EBF7;border-color:#C8B8D8;">
+    <div class="card-label">YOUR TURN — tell your story!</div>
+    <p style="font-size:14px;color:#4A3728;margin-bottom:10px;">Now tell a story about a day that went wrong — or a day that was amazing. Use at least <strong>5 past simple verbs</strong>, <strong>1 past continuous</strong> and <strong>2 sequencers</strong>.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <span class="tag-amber">First…</span>
+      <span class="tag-blue">Then…</span>
+      <span class="tag-amber">While I was…</span>
+      <span class="tag-blue">Suddenly…</span>
+      <span class="tag-purple">In the end…</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ 05 · CHUNKS ═══ -->
+<div id="chunks" class="sec">
+<div class="page">
+  <div class="sec-tag">SECTION 05</div>
+  <div class="sec-title">Chunks 💬</div>
+  <p class="sec-lead">Frases prontas para usar quando contar histórias. Aprenda como bloco!</p>
+
+  <div class="card">
+    <div class="card-label">Opening a story</div>
+    <div class="chunk-row"><div class="chunk-en">You won't believe what happened.</div><div class="chunk-pt">Você não vai acreditar no que aconteceu.</div><span class="chunk-badge cb-open">abrir</span></div>
+    <div class="chunk-row"><div class="chunk-en">So what happened was…</div><div class="chunk-pt">O que aconteceu foi que…</div><span class="chunk-badge cb-open">abrir</span></div>
+    <div class="chunk-row"><div class="chunk-en">It all started when…</div><div class="chunk-pt">Tudo começou quando…</div><span class="chunk-badge cb-open">abrir</span></div>
+    <div class="chunk-row"><div class="chunk-en">I'll never forget the day…</div><div class="chunk-pt">Nunca vou esquecer o dia em que…</div><span class="chunk-badge cb-open">abrir</span></div>
+    <div class="chunk-row"><div class="chunk-en">The worst / best part was…</div><div class="chunk-pt">A pior / melhor parte foi…</div><span class="chunk-badge cb-amber">opinião</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Keeping it going</div>
+    <div class="chunk-row"><div class="chunk-en">And then, out of nowhere…</div><div class="chunk-pt">E aí, do nada…</div><span class="chunk-badge cb-fill">sequência</span></div>
+    <div class="chunk-row"><div class="chunk-en">The thing is…</div><div class="chunk-pt">O negócio é que…</div><span class="chunk-badge cb-fill">detalhe</span></div>
+    <div class="chunk-row"><div class="chunk-en">I couldn't believe it.</div><div class="chunk-pt">Eu não acreditei.</div><span class="chunk-badge cb-fill">reação</span></div>
+    <div class="chunk-row"><div class="chunk-en">It was one of those days…</div><div class="chunk-pt">Foi um daqueles dias…</div><span class="chunk-badge cb-amber">contexto</span></div>
+    <div class="chunk-row"><div class="chunk-en">In the end, it all worked out.</div><div class="chunk-pt">No final, deu tudo certo.</div><span class="chunk-badge cb-open">fechar</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Reactions — para quando ouvir a história do colega</div>
+    <div class="chunk-row"><div class="chunk-en">Oh no! What happened next?</div><div class="chunk-pt">Que horror! E aí, o que aconteceu?</div><span class="chunk-badge cb-react">react</span></div>
+    <div class="chunk-row"><div class="chunk-en">That's hilarious! / That's awful!</div><div class="chunk-pt">Que engraçado! / Que horrível!</div><span class="chunk-badge cb-react">react</span></div>
+    <div class="chunk-row"><div class="chunk-en">No way! Are you serious?</div><div class="chunk-pt">Não me diz! Tá de brincadeira?</div><span class="chunk-badge cb-react">react</span></div>
+    <div class="chunk-row"><div class="chunk-en">That must have been so stressful.</div><div class="chunk-pt">Devia ter sido muito estressante.</div><span class="chunk-badge cb-react">react</span></div>
+    <div class="chunk-row"><div class="chunk-en">I can't imagine!</div><div class="chunk-pt">Não consigo imaginar!</div><span class="chunk-badge cb-react">react</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ 06 · SLANGS ═══ -->
+<div id="slangs" class="sec">
+<div class="page">
+  <div class="sec-tag">SECTION 06</div>
+  <div class="sec-title">Expressões do Dia a Dia 😎</div>
+  <p class="sec-lead">Palavras e frases que as pessoas usam quando contam histórias — simples, naturais e muito úteis!</p>
+
+  <div class="card">
+    <div class="card-label">A2 Storytelling expressions — learn these first!</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:4px;">
+
+      <div style="background:#F0EBF7;border:1.5px solid #C8B8D8;border-radius:10px;padding:14px;">
+        <div style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:#6B5B8A;margin-bottom:4px;">It was amazing!</div>
+        <div style="font-size:12px;color:#8A7060;margin-bottom:6px;">Foi incrível!</div>
+        <div style="font-size:13px;color:#4A3728;font-style:italic;border-left:2px solid #6B5B8A;padding-left:8px;">"The concert was absolutely amazing!"</div>
+      </div>
+
+      <div style="background:#FDF3E7;border:1.5px solid #E8C4A0;border-radius:10px;padding:14px;">
+        <div style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:#A06020;margin-bottom:4px;">It was a nightmare.</div>
+        <div style="font-size:12px;color:#8A7060;margin-bottom:6px;">Foi um pesadelo / foi horrível.</div>
+        <div style="font-size:13px;color:#4A3728;font-style:italic;border-left:2px solid #A06020;padding-left:8px;">"The journey was a total nightmare — 5 hours late!"</div>
+      </div>
+
+      <div style="background:#EBF2EE;border:1.5px solid #B0CDB9;border-radius:10px;padding:14px;">
+        <div style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:#4A7A62;margin-bottom:4px;">I couldn't believe it.</div>
+        <div style="font-size:12px;color:#8A7060;margin-bottom:6px;">Eu não acreditei / fiquei em choque.</div>
+        <div style="font-size:13px;color:#4A3728;font-style:italic;border-left:2px solid #4A7A62;padding-left:8px;">"When I saw the price, I couldn't believe it!"</div>
+      </div>
+
+      <div style="background:#E8EEF5;border:1.5px solid #B8C4D8;border-radius:10px;padding:14px;">
+        <div style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:#3D5A80;margin-bottom:4px;">We had a great time.</div>
+        <div style="font-size:12px;color:#8A7060;margin-bottom:6px;">A gente se divertiu muito.</div>
+        <div style="font-size:13px;color:#4A3728;font-style:italic;border-left:2px solid #3D5A80;padding-left:8px;">"We had a really great time at the party."</div>
+      </div>
+
+      <div style="background:#F0EBF7;border:1.5px solid #C8B8D8;border-radius:10px;padding:14px;">
+        <div style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:#6B5B8A;margin-bottom:4px;">It was so funny!</div>
+        <div style="font-size:12px;color:#8A7060;margin-bottom:6px;">Foi muito engraçado!</div>
+        <div style="font-size:13px;color:#4A3728;font-style:italic;border-left:2px solid #6B5B8A;padding-left:8px;">"You should have seen his face — it was so funny!"</div>
+      </div>
+
+      <div style="background:#FDF3E7;border:1.5px solid #E8C4A0;border-radius:10px;padding:14px;">
+        <div style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:#A06020;margin-bottom:4px;">I was so embarrassed.</div>
+        <div style="font-size:12px;color:#8A7060;margin-bottom:6px;">Fiquei com tanta vergonha.</div>
+        <div style="font-size:13px;color:#4A3728;font-style:italic;border-left:2px solid #A06020;padding-left:8px;">"I fell in front of everyone. I was so embarrassed!"</div>
+      </div>
+
+      <div style="background:#EBF2EE;border:1.5px solid #B0CDB9;border-radius:10px;padding:14px;">
+        <div style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:#4A7A62;margin-bottom:4px;">It was such a mess.</div>
+        <div style="font-size:12px;color:#8A7060;margin-bottom:6px;">Foi uma bagunça total.</div>
+        <div style="font-size:13px;color:#4A3728;font-style:italic;border-left:2px solid #4A7A62;padding-left:8px;">"My bag was a complete mess — everything fell out!"</div>
+      </div>
+
+      <div style="background:#E8EEF5;border:1.5px solid #B8C4D8;border-radius:10px;padding:14px;">
+        <div style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:#3D5A80;margin-bottom:4px;">We ended up…</div>
+        <div style="font-size:12px;color:#8A7060;margin-bottom:6px;">A gente acabou… (diferente do plano)</div>
+        <div style="font-size:13px;color:#4A3728;font-style:italic;border-left:2px solid #3D5A80;padding-left:8px;">"We planned to go out but ended up staying home."</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card" style="background:#F0EBF7;border-color:#C8B8D8;">
+    <div class="card-label">Practice — use these in a sentence about YOU</div>
+    <p style="font-size:14px;color:#4A3728;margin-bottom:12px;">Choose 3 expressions and make a sentence about something that happened to you recently. Say it out loud!</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <span class="tag-purple">Last week, it was amazing when…</span>
+      <span class="tag-amber">One time, I was so embarrassed because…</span>
+      <span class="tag-blue">We ended up… instead of…</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ 07 · EXERCISES ═══ -->
+<div id="exercises" class="sec">
+<div class="page">
+  <div class="sec-tag">SECTION 07</div>
+  <div class="sec-title">Exercises ✏️</div>
+  <p class="sec-lead">Três partes — do mais fácil para o mais desafiador!</p>
+
+  <h3 style="font-family:'Caveat',cursive;font-size:1.2rem;color:#2C1A0E;margin-bottom:1rem;">1 · Past Simple or Past Continuous?</h3>
+  <div class="score-pill">Score: <span class="score-n" id="score">0</span> / <span id="total">0</span></div>
+  <div id="mc-container"></div>
+
+  <div class="divider"></div>
+
+  <h3 style="font-family:'Caveat',cursive;font-size:1.2rem;color:#2C1A0E;margin-bottom:1rem;">2 · Fill in the blanks</h3>
+  <div class="card">
+    <div class="card-label">Use the verb in the correct past form</div>
+    <div class="hint-strip"><strong>Verbs:</strong> go · see · call · happen · walk · rain · try · arrive</div>
+    <div id="fill-container" style="margin-top:1rem;"></div>
+    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+      <button class="btn btn-purple" onclick="checkFill()">Check answers</button>
+      <button class="btn btn-ghost" onclick="resetFill()">Reset</button>
+    </div>
+    <div id="fill-result" style="margin-top:10px;font-weight:700;font-size:14px;"></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3 style="font-family:'Caveat',cursive;font-size:1.2rem;color:#2C1A0E;margin-bottom:1rem;">3 · Word order</h3>
+  <div id="wo-container"></div>
+</div>
+</div>
+
+<!-- ═══ 08 · SPEAKING BOOSTER ═══ -->
+<div id="booster" class="sec">
+<div class="page">
+  <div class="sec-tag">SECTION 08</div>
+  <div class="sec-title">Speaking Booster 🚀</div>
+  <p class="sec-lead">Antes do Real Talk, vamos praticar com estrutura. Responda cada pergunta em voz alta — uma frase por vez, depois expanda!</p>
+
+  <div class="card">
+    <div class="card-label">Round 1 · One sentence — just answer!</div>
+    <ul style="list-style:none;font-size:15px;color:#4A3728;line-height:2.8;">
+      <li>💬 What did you do last weekend?</li>
+      <li>💬 Where did you go last holiday?</li>
+      <li>💬 What were you doing at 8pm yesterday?</li>
+      <li>💬 What happened when you woke up this morning?</li>
+      <li>💬 Were you at home last Saturday night?</li>
+    </ul>
+  </div>
+
+  <div class="card" style="background:#F0EBF7;border-color:#C8B8D8;">
+    <div class="card-label">Round 2 · Expand! Add a detail to each answer</div>
+    <p style="font-size:14px;color:#4A3728;margin-bottom:12px;">Use the scaffold below to turn a 1-sentence answer into 2–3 sentences.</p>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div style="background:#fff;border-radius:10px;padding:14px 16px;border:1px solid #E2D5C8;">
+        <div style="font-family:'Space Mono',monospace;font-size:10px;color:#8A7060;margin-bottom:6px;">EXAMPLE</div>
+        <div style="font-size:14px;color:#4A3728;line-height:1.8;">
+          <span style="color:#8A7060;">Simple:</span> "I went to a restaurant."<br>
+          <span style="color:#6B5B8A;font-weight:600;">Expanded:</span> "Last Saturday, I went to a restaurant with my family. While we were eating, it started raining a lot. In the end, we stayed there for three hours!"
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:10px;padding:14px 16px;border:1px solid #E2D5C8;">
+        <div style="font-family:'Space Mono',monospace;font-size:10px;color:#8A7060;margin-bottom:6px;">YOUR TURN — pick one of these starters</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
+          <span class="tag-purple">Last weekend, I…</span>
+          <span class="tag-amber">While I was…, suddenly…</span>
+          <span class="tag-blue">After that, I…</span>
+          <span class="tag-purple">In the end, it was…</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Round 3 · Picture prompt — describe what happened</div>
+    <p style="font-size:14px;color:#4A3728;margin-bottom:12px;">Imagine you are in this situation — tell the story using past tenses!</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div style="background:#FDF3E7;border:1.5px solid #E8C4A0;border-radius:10px;padding:16px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:8px;">🚌</div>
+        <div style="font-size:13px;color:#4A3728;font-weight:600;">You missed the bus.</div>
+        <div style="font-size:12px;color:#8A7060;margin-top:4px;">What were you doing when it left? What happened next?</div>
+      </div>
+      <div style="background:#E8EEF5;border:1.5px solid #B8C4D8;border-radius:10px;padding:16px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:8px;">🌧️</div>
+        <div style="font-size:13px;color:#4A3728;font-weight:600;">It rained on your day out.</div>
+        <div style="font-size:12px;color:#8A7060;margin-top:4px;">What were you doing when it started? What did you do?</div>
+      </div>
+      <div style="background:#EBF2EE;border:1.5px solid #B0CDB9;border-radius:10px;padding:16px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:8px;">📱</div>
+        <div style="font-size:13px;color:#4A3728;font-weight:600;">Your phone died.</div>
+        <div style="font-size:12px;color:#8A7060;margin-top:4px;">What were you doing? How did you feel? What happened?</div>
+      </div>
+      <div style="background:#F0EBF7;border:1.5px solid #C8B8D8;border-radius:10px;padding:16px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:8px;">🍕</div>
+        <div style="font-size:13px;color:#4A3728;font-weight:600;">You went to a restaurant.</div>
+        <div style="font-size:12px;color:#8A7060;margin-top:4px;">Was it good or bad? What happened while you were there?</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ 09 · REAL TALK ═══ -->
+<div id="realtalk" class="sec">
+<div class="page">
+  <div class="sec-tag">SECTION 09</div>
+  <div class="sec-title">Real Talk 🎯</div>
+  <p class="sec-lead">Use os chunks, reaja, e não para de falar!</p>
+
+  <div class="rt-box">
+    <div class="rt-label">REAL TALK 01</div>
+    <div class="rt-q">"Tell me about a time something went totally wrong."</div>
+    <div class="rt-model">
+      <strong style="color:#D4883A;">Model:</strong> "You won't believe this… I was getting ready for work when I realised I locked my keys inside! So what happened was — I tried calling my neighbour, but she wasn't home. I waited outside for two hours in the heat. In the end, a locksmith came and it cost me a fortune. It was a total nightmare!"
+    </div>
+    <div class="rt-chips">
+      <span class="rt-chip">You won't believe this…</span>
+      <span class="rt-chip">I was getting ready when…</span>
+      <span class="rt-chip">So what happened was…</span>
+      <span class="rt-chip">In the end…</span>
+      <span class="rt-chip">It was a complete mess.</span>
+    </div>
+  </div>
+
+  <div class="rt-box">
+    <div class="rt-label">REAL TALK 02</div>
+    <div class="rt-q">"Tell me about a trip or adventure that surprised you."</div>
+    <div class="rt-model">
+      <strong style="color:#D4883A;">Model:</strong> "Well, last year I visited a place I didn't know at all. I was walking around the old city when suddenly it started raining heavily. I ran into a little café and ended up talking to this amazing local woman for two hours. It completely blew my mind — one of those happy accidents."
+    </div>
+    <div class="rt-chips">
+      <span class="rt-chip">While I was walking…</span>
+      <span class="rt-chip">Suddenly…</span>
+      <span class="rt-chip">I ended up…</span>
+      <span class="rt-chip">It blew my mind.</span>
+    </div>
+  </div>
+
+  <div class="rt-box">
+    <div class="rt-label">REAL TALK 03 · 🌶 Challenge</div>
+    <div class="rt-q">"Tell me a childhood memory — something you'll never forget."</div>
+    <div class="rt-model">
+      Goal: fale por <strong style="color:#D4883A;">2 minutos</strong> sem parar. Use <strong style="color:#D4883A;">past simple + past continuous</strong>, pelo menos <strong style="color:#D4883A;">1 slang</strong> e <strong style="color:#D4883A;">3 sequencers</strong>.
+    </div>
+    <div class="rt-chips">
+      <span class="rt-chip">I'll never forget the day…</span>
+      <span class="rt-chip">While I was…, suddenly…</span>
+      <span class="rt-chip">First… then… after that…</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <div class="card-label">Teacher tracker</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;" id="tracker-grid"></div>
+    <div style="margin-top:12px;font-size:14px;font-weight:700;color:#8A7060;">Used: <span id="t-count" style="color:#6B5B8A;font-size:20px;font-weight:900;font-family:'Space Mono',monospace;">0</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ 09 · ROLE PLAY ═══ -->
+<div id="roleplay" class="sec">
+<div class="page">
+  <div class="sec-tag">SECTION 10</div>
+  <div class="sec-title">Role Play 🎭</div>
+  <p class="sec-lead">Escolha um cenário e conte a história — use os slangs e chunks da aula. Mínimo de 2 minutos!</p>
+
+  <div class="rp-card">
+    <div class="rp-header" style="background:#6B5B8A;">
+      <span style="font-size:22px;">😬</span>
+      <div>
+        <div class="rp-title">Scenario 1 · The worst day ever</div>
+        <div class="rp-level">BEGINNER FRIENDLY</div>
+      </div>
+    </div>
+    <div class="rp-body">
+      <div class="rp-cols">
+        <div class="rp-col">
+          <div class="rp-col-label">YOU</div>
+          <p>Had the worst day recently — everything went wrong. Tell the full story from beginning to end. Be dramatic! Use at least 4 past verbs and 2 sequencers.</p>
+        </div>
+        <div class="rp-col">
+          <div class="rp-col-label">TEACHER / PARTNER</div>
+          <p>Listen and react with sympathy. Ask at least 3 follow-up questions: "And then what?" / "How did you feel?" / "Was it worth it?"</p>
+        </div>
+      </div>
+      <div class="rp-tags">
+        <span class="tag-purple">It was a mess.</span>
+        <span class="tag-amber">Things got out of hand.</span>
+        <span class="tag-purple">I freaked out.</span>
+        <span class="tag-blue">Oh no! What happened?</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rp-card">
+    <div class="rp-header" style="background:#D4883A;">
+      <span style="font-size:22px;">✈️</span>
+      <div>
+        <div class="rp-title">Scenario 2 · The unexpected trip</div>
+        <div class="rp-level">INTERMEDIATE</div>
+      </div>
+    </div>
+    <div class="rp-body">
+      <div class="rp-cols">
+        <div class="rp-col">
+          <div class="rp-col-label">YOU</div>
+          <p>Tell the story of a trip that didn't go as planned — something went wrong BUT it turned into a great experience in the end. Use Past Continuous for the background and Past Simple for the main events.</p>
+        </div>
+        <div class="rp-col">
+          <div class="rp-col-label">TEACHER / PARTNER</div>
+          <p>Ask questions that force the use of when/while: "What were you doing when it happened?" / "Who were you with at the time?" / "Was it raining?"</p>
+        </div>
+      </div>
+      <div class="rp-tags">
+        <span class="tag-purple">While I was…, suddenly…</span>
+        <span class="tag-amber">It blew my mind.</span>
+        <span class="tag-blue">We ended up…</span>
+        <span class="tag-purple">It was a close call.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rp-card">
+    <div class="rp-header" style="background:#2C1A0E;">
+      <span style="font-size:22px;">👶</span>
+      <div>
+        <div class="rp-title">Scenario 3 · 🌶 A memory from the past</div>
+        <div class="rp-level">CHALLENGE · 1–2 min · with scaffolding</div>
+      </div>
+    </div>
+    <div class="rp-body">
+      <div class="rp-cols">
+        <div class="rp-col">
+          <div class="rp-col-label">YOU</div>
+          <p>Think of something that happened in the past — last year, as a child, on a trip. Tell the story using the prompts below. Aim for 1–2 minutes.</p>
+          <ul style="font-size:13px;color:#4A3728;line-height:2.2;padding-left:1rem;margin-top:8px;">
+            <li>Where were you?</li>
+            <li>What were you doing?</li>
+            <li>What happened suddenly?</li>
+            <li>How did you feel?</li>
+            <li>What happened in the end?</li>
+          </ul>
+        </div>
+        <div class="rp-col">
+          <div class="rp-col-label">TEACHER / PARTNER</div>
+          <p>Listen and keep it going with simple questions: <em>"And then what?" / "How did you feel?" / "Was it funny or scary?" / "Who was with you?"</em></p>
+          <p style="margin-top:8px;font-size:13px;color:#8A7060;">Don't correct during the story — let it flow. Note errors to discuss after.</p>
+        </div>
+      </div>
+      <div class="rp-tags">
+        <span class="tag-purple">I'll never forget when…</span>
+        <span class="tag-amber">While I was…, suddenly…</span>
+        <span class="tag-blue">In the end…</span>
+        <span class="tag-purple">It was so funny / awful!</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1rem;">
+    <div class="card-label">Role Play Tracker</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;" id="rp-tracker-grid"></div>
+    <div style="margin-top:12px;font-size:14px;font-weight:700;color:#8A7060;">Used: <span id="rp-count" style="color:#6B5B8A;font-size:20px;font-weight:900;font-family:'Space Mono',monospace;">0</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ 10 · MÚSICA ═══ -->
+<div id="music" class="sec">
+<div class="page">
+  <div class="sec-tag">SECTION 11</div>
+  <div class="sec-title">Música 🎵</div>
+  <p class="sec-lead">Yesterday é perfeita para o Past Simple — fala de um passado distante com saudade. Ouça e observe!</p>
+
+  <div class="music-card">
+    <div class="music-art">🎸</div>
+    <div class="music-info">
+      <div class="music-song">Yesterday</div>
+      <div class="music-artist">The Beatles · 1965</div>
+      <a class="music-link" href="https://www.youtube.com/watch?v=NrgmdOz227I" target="_blank">▶ Open on YouTube</a>
+    </div>
+  </div>
+
+  <div style="position:relative;padding-bottom:56.25%;border-radius:12px;overflow:hidden;margin-bottom:1rem;">
+    <iframe src="https://www.youtube.com/embed/NrgmdOz227I" frameborder="0" allowfullscreen
+      style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Before you listen — discuss</div>
+    <ul style="font-size:14px;color:#4A3728;line-height:2.2;padding-left:1.1rem;">
+      <li>Do you know this song? What do you think it is about?</li>
+      <li>The singer talks about the past — can you guess which past tense appears most?</li>
+      <li>Listen for the word <strong>"suddenly"</strong> — what was happening when things changed?</li>
+    </ul>
+  </div>
+
+  <div class="card" style="background:#F0EBF7;border-color:#C8B8D8;">
+    <div class="card-label">Grammar in the song</div>
+    <p style="font-size:14px;color:#4A3728;margin-bottom:10px;">The song uses Past Simple to describe how things <em>were</em> and what <em>happened</em>. Notice the contrast between past and present.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <span class="tag-purple">was</span>
+      <span class="tag-purple">used to</span>
+      <span class="tag-amber">suddenly</span>
+      <span class="tag-blue">yesterday</span>
+      <span class="tag-purple">came</span>
+      <span class="tag-amber">now</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">After listening — Real Talk</div>
+    <ul style="font-size:14px;color:#4A3728;line-height:2.2;padding-left:1.1rem;">
+      <li>What do you think the singer was feeling? Use: <em>"I think he was…"</em></li>
+      <li>Is there a moment in YOUR past that felt like "yesterday" to you? Tell me!</li>
+      <li>Think of something from your past that you miss. How was it different?</li>
+    </ul>
+  </div>
+
+  <div class="card" style="background:#2C1A0E;">
+    <div class="card-label" style="color:#6B5B8A;">Homework 📌</div>
+    <ul style="font-size:14px;color:rgba(255,255,255,0.75);line-height:2.2;padding-left:1.1rem;">
+      <li>Listen to Yesterday 3 times this week — notice every past tense.</li>
+      <li>Write <strong>5 sentences</strong> about something that happened last week. Include 1 past continuous!</li>
+      <li>Learn 5 of the irregular verbs from today by heart.</li>
+      <li>Next class: tell a 1-minute story about something that happened to you recently — use first/then/after that/suddenly/in the end.</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── IRREGULAR VERBS ──
+const irregulars = [
+  { base: 'go', past: 'went', pt: 'ir' },
+  { base: 'see', past: 'saw', pt: 'ver' },
+  { base: 'have', past: 'had', pt: 'ter' },
+  { base: 'get', past: 'got', pt: 'conseguir/pegar' },
+  { base: 'come', past: 'came', pt: 'vir' },
+  { base: 'say', past: 'said', pt: 'dizer' },
+  { base: 'think', past: 'thought', pt: 'pensar' },
+  { base: 'know', past: 'knew', pt: 'saber/conhecer' },
+  { base: 'take', past: 'took', pt: 'pegar/levar' },
+  { base: 'make', past: 'made', pt: 'fazer' },
+  { base: 'find', past: 'found', pt: 'encontrar' },
+  { base: 'give', past: 'gave', pt: 'dar' },
+  { base: 'tell', past: 'told', pt: 'contar/dizer' },
+  { base: 'run', past: 'ran', pt: 'correr' },
+  { base: 'leave', past: 'left', pt: 'sair/deixar' },
+  { base: 'wake up', past: 'woke up', pt: 'acordar' },
+  { base: 'feel', past: 'felt', pt: 'sentir' },
+  { base: 'fall', past: 'fell', pt: 'cair' },
+  { base: 'lose', past: 'lost', pt: 'perder' },
+  { base: 'meet', past: 'met', pt: 'encontrar/conhecer' },
+];
+(function buildIrr() {
+  const g = document.getElementById('irr-grid');
+  irregulars.forEach(v => {
+    const d = document.createElement('div');
+    d.className = 'irr-card';
+    d.innerHTML = `<div class="irr-base">${v.base}</div><div class="irr-back"><div class="irr-past">${v.past}</div><div class="irr-pt">${v.pt}</div></div>`;
+    d.onclick = () => d.classList.toggle('flipped');
+    g.appendChild(d);
+  });
+})();
+
+// ── MC ──
+const mcData = [
+  { q: "I ___ to the market when I met her.", opts: ["walked", "was walking", "am walking", "walk"], c: 1, fb: "Past Continuous — action in progress when another happened (met her)." },
+  { q: "She ___ her bag and left immediately.", opts: ["was grabbing", "grab", "grabbed", "grabbing"], c: 2, fb: "Past Simple — completed sequential actions." },
+  { q: "While he ___, the alarm went off.", opts: ["slept", "was sleeping", "sleeps", "sleep"], c: 1, fb: "Past Continuous after 'while' — background action." },
+  { q: "We ___ for two hours before the bus arrived.", opts: ["waited", "were waiting", "wait", "are waiting"], c: 1, fb: "Past Continuous — ongoing action before another past event." },
+  { q: "It ___ raining when we left the restaurant.", opts: ["started", "was starting", "starts", "start"], c: 1, fb: "Past Continuous — ongoing condition at a past time." },
+  { q: "I ___ a strange noise and stopped.", opts: ["was hearing", "hear", "heard", "hearing"], c: 2, fb: "Past Simple — a sudden, complete action (hear is perception verb)." },
+  { q: "They ___ TV when the power went out.", opts: ["watched", "were watching", "watch", "are watching"], c: 1, fb: "Past Continuous — interrupted action (went out = interruption)." },
+  { q: "The moment she ___, everyone cheered.", opts: ["was arriving", "arrive", "arrived", "arriving"], c: 2, fb: "Past Simple after 'the moment' — completed arrival." },
+];
+let mcScore = 0;
+(function buildMC() {
+  const c = document.getElementById('mc-container');
+  document.getElementById('total').textContent = mcData.length;
+  mcData.forEach((q, qi) => {
+    const d = document.createElement('div');
+    d.className = 'mc-block card';
+    d.innerHTML = `<div class="mc-q"><span class="q-num">${qi + 1}</span>${q.q}</div>
+      <div class="opts">${q.opts.map((o, oi) => `<button class="opt" onclick="answerMC(${qi},${oi},this)">${o}</button>`).join('')}</div>
+      <div class="mc-fb" id="fb-${qi}"></div>`;
+    c.appendChild(d);
+  });
+})();
+function answerMC(qi, oi, btn) {
+  const block = btn.closest('.mc-block');
+  block.querySelectorAll('.opt').forEach(b => b.disabled = true);
+  const fb = document.getElementById(`fb-${qi}`);
+  if (oi === mcData[qi].c) {
+    btn.classList.add('correct');
+    fb.className = 'mc-fb show ok';
+    fb.textContent = '✓ ' + mcData[qi].fb;
+    mcScore++;
+    document.getElementById('score').textContent = mcScore;
+  } else {
+    btn.classList.add('wrong');
+    block.querySelectorAll('.opt')[mcData[qi].c].classList.add('correct');
+    fb.className = 'mc-fb show no';
+    fb.textContent = '✗ ' + mcData[qi].fb;
+  }
+}
+
+// ── FILL ──
+const fillData = [
+  { text: "Last night, I ___ (go) to the cinema with my sister.", answer: "went" },
+  { text: "While I ___ (walk) home, I suddenly ___ (see) my old teacher.", answer: "was walking", answer2: "saw" },
+  { text: "She ___ (call) me but I was in a meeting.", answer: "called" },
+  { text: "What ___ (happen) after you left the party?", answer: "happened" },
+  { text: "It ___ (rain) heavily when we ___ (arrive) at the airport.", answer: "was raining", answer2: "arrived" },
+];
+(function buildFill() {
+  const c = document.getElementById('fill-container');
+  fillData.forEach((f, i) => {
+    let count = 0;
+    let html = f.text.replace(/_+\s*\([^)]+\)/g, (m) => {
+      const hint = m.match(/\(([^)]+)\)/)[1];
+      const ans = count === 0 ? f.answer : f.answer2;
+      const id = `fi-${i}-${count}`;
+      count++;
+      return `<input class="fi" id="${id}" data-ans="${ans}" placeholder="(${hint})" style="width:${Math.max(100, ans.length * 10)}px">`;
+    });
+    const p = document.createElement('p');
+    p.className = 'fill-sentence';
+    p.innerHTML = `<span style="font-weight:700;color:#8A7060;margin-right:8px;font-family:'Space Mono',monospace;">${i + 1}.</span>${html}`;
+    c.appendChild(p);
+  });
+})();
+function checkFill() {
+  let ok = 0, total = 0;
+  document.querySelectorAll('.fi').forEach(inp => {
+    total++;
+    const val = inp.value.trim().toLowerCase();
+    const ans = inp.dataset.ans.toLowerCase();
+    inp.classList.remove('ok', 'no');
+    if (val === ans) { inp.classList.add('ok'); ok++; } else inp.classList.add('no');
+  });
+  const r = document.getElementById('fill-result');
+  r.textContent = `${ok}/${total} correct ${ok === total ? '🎉 Perfect!' : '— check the red ones'}`;
+  r.style.color = ok === total ? '#4A7A62' : '#B84040';
+}
+function resetFill() {
+  document.querySelectorAll('.fi').forEach(inp => { inp.value = ''; inp.classList.remove('ok', 'no'); });
+  document.getElementById('fill-result').textContent = '';
+}
+
+// ── WORD ORDER ──
+const woData = [
+  { words: ['was', 'I', 'suddenly', 'when', 'sleeping', 'knocked', 'someone'], answer: 'I was sleeping when someone suddenly knocked', pt: 'Eu estava dormindo quando alguém de repente bateu.' },
+  { words: ['left', 'bus', 'the', 'running', 'was', 'I', 'when'], answer: 'I was running when the bus left', pt: 'Eu estava correndo quando o ônibus foi embora.' },
+  { words: ['walking', 'home', 'while', 'we', 'were', 'started', 'raining', 'it'], answer: 'while we were walking home it started raining', pt: 'Enquanto estávamos caminhando pra casa, começou a chover.' },
+  { words: ['in', 'end', 'the', 'out', 'it', 'worked', 'all'], answer: 'in the end it all worked out', pt: 'No final, deu tudo certo.' },
+  { words: ['happened', 'what', 'believe', 'you', "won't"], answer: "you won't believe what happened", pt: 'Você não vai acreditar no que aconteceu.' },
+];
+const woState = {};
+(function buildWO() {
+  const c = document.getElementById('wo-container');
+  woData.forEach((s, i) => {
+    woState[i] = { placed: [] };
+    const shuffled = [...s.words].map((w, j) => ({ w, j })).sort(() => Math.random() - 0.5);
+    const div = document.createElement('div');
+    div.className = 'wo-block card';
+    div.innerHTML = `
+      <div style="font-family:'Caveat',cursive;font-size:15px;color:#8A7060;margin-bottom:8px;">🇧🇷 ${s.pt}</div>
+      <div class="tiles" id="pool-${i}">${shuffled.map(({ w, j }) => `<div class="tile" id="t-${i}-${j}" onclick="placeWO(${i},${j},'${w}',this)">${w}</div>`).join('')}</div>
+      <div class="answer-zone" id="zone-${i}"></div>
+      <div class="wo-fb" id="wo-fb-${i}"></div>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="btn btn-purple" onclick="checkWO(${i},'${s.answer}')">Check</button>
+        <button class="btn btn-ghost" onclick="resetWO(${i})">Reset</button>
+      </div>`;
+    c.appendChild(div);
+  });
+})();
+function placeWO(i, j, word, el) {
+  el.classList.add('used');
+  woState[i].placed.push({ word, j });
+  const zone = document.getElementById(`zone-${i}`);
+  const p = document.createElement('div');
+  p.className = 'placed'; p.textContent = word;
+  p.onclick = () => removeWO(i, j, p);
+  zone.appendChild(p);
+}
+function removeWO(i, j, el) {
+  document.getElementById(`t-${i}-${j}`).classList.remove('used');
+  woState[i].placed = woState[i].placed.filter(p => p.j !== j);
+  el.remove();
+}
+function checkWO(i, answer) {
+  const user = woState[i].placed.map(p => p.word).join(' ').toLowerCase().trim();
+  const fb = document.getElementById(`wo-fb-${i}`);
+  const ok = user === answer.toLowerCase().trim();
+  fb.className = 'wo-fb show ' + (ok ? 'ok' : 'no');
+  fb.textContent = ok ? `✓ "${answer}"` : '✗ Try again!';
+}
+function resetWO(i) {
+  woState[i].placed = [];
+  document.querySelectorAll(`#pool-${i} .tile`).forEach(t => t.classList.remove('used'));
+  document.getElementById(`zone-${i}`).innerHTML = '';
+  document.getElementById(`wo-fb-${i}`).className = 'wo-fb';
+}
+
+// ── TRACKERS ──
+const trackerItems = ['Past Simple ✦', 'Past Continuous ✦', 'when / while ✦', 'First / Then ✦', 'Suddenly ✦', 'In the end ✦', 'You won\'t believe… ✦', 'It was a nightmare! ✦', 'I couldn\'t believe it ✦', 'We ended up… ✦', 'It was so funny/awful ✦', '2+ min fluent ✦'];
+(function buildTracker() {
+  const g = document.getElementById('tracker-grid');
+  trackerItems.forEach(item => {
+    const b = document.createElement('button');
+    b.className = 'tracker-btn'; b.textContent = item;
+    b.onclick = () => { b.classList.toggle('on'); document.getElementById('t-count').textContent = document.querySelectorAll('#tracker-grid .tracker-btn.on').length; };
+    g.appendChild(b);
+  });
+})();
+
+const rpItems = ['Past Simple ✦', 'Past Continuous ✦', 'when / while ✦', 'sequencer ✦', 'Suddenly ✦', 'In the end ✦', 'storytelling chunk ✦', 'A2 expression used ✦', 'reaction from listener ✦', 'follow-up question ✦', '1-2 min fluent ✦', 'no long pauses ✦'];
+(function buildRPTracker() {
+  const g = document.getElementById('rp-tracker-grid');
+  rpItems.forEach(item => {
+    const b = document.createElement('button');
+    b.className = 'tracker-btn'; b.textContent = item;
+    b.onclick = () => { b.classList.toggle('on'); document.getElementById('rp-count').textContent = document.querySelectorAll('#rp-tracker-grid .tracker-btn.on').length; };
+    g.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
